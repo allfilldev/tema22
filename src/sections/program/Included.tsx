@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import { IconBook, IconChart, IconChat, IconClipboard, IconPin, IconVideo } from '@/components/icons'
 import { Pill } from '@/components/Pill'
 import { included, type IncludedIcon } from '@/content/pricing'
+import { aos } from '@/lib/aos'
 
 const icons: Record<IncludedIcon, ComponentType<{ size?: number; className?: string }>> = {
   book: IconBook,
@@ -26,7 +27,7 @@ export function Included() {
           {included.map((item, i) => {
             const Icon = icons[item.icon]
             return (
-              <li key={item.title} className="flex items-start gap-4 rounded-[18px] border border-line p-[22px]">
+              <li key={item.title} {...aos(i)} className="flex items-start gap-4 rounded-[18px] border border-line p-[22px]">
                 <Icon size={24} className={`flex-none ${iconColors[i % iconColors.length]}`} />
                 <div>
                   <h3 className="m-0 text-[17px]">{item.title}</h3>

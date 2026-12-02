@@ -3,6 +3,7 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { testimonials } from '@/content/testimonials'
 import type { Testimonial } from '@/content/types'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 type Props = {
   items?: Testimonial[]
@@ -28,7 +29,7 @@ export function Testimonials({ items = testimonials, eyebrow = 'Cerita siswa', t
           {items.map((t, i) => {
             const st = cardStyles[i % cardStyles.length]
             return (
-              <figure key={t.name} className={cn('m-0 flex flex-col gap-[18px] rounded-block p-[30px]', st.card)}>
+              <figure key={t.name} {...aos(i)} className={cn('m-0 flex flex-col gap-[18px] rounded-block p-[30px]', st.card)}>
                 <span aria-hidden="true" className={cn('font-display text-[64px] leading-[.6] font-black', st.mark)}>
                   “
                 </span>

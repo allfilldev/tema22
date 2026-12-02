@@ -6,6 +6,7 @@ import { daftarHref } from '@/content/programs'
 import type { Program, ProgramSlug } from '@/content/types'
 import { cn } from '@/lib/cn'
 import { formatRupiahShort } from '@/lib/format'
+import { aos } from '@/lib/aos'
 
 type Props = {
   program: Program
@@ -35,7 +36,7 @@ export function ProgramBlock({ program: p, reverse }: Props) {
       className={cn('py-16 md:py-[88px]', dark ? 'on-dark bg-purple text-white' : 'border-b border-line')}
     >
       <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="min-w-0">
+        <div className="min-w-0" {...aos(0)}>
           <Pill tone={a.label}>{p.programLabel}</Pill>
           <h2 id={`${p.slug}-title`} className="mt-3 mb-0 text-[32px] leading-[1.05] font-black tracking-[-0.015em] md:text-[40px]">
             {p.title}
@@ -76,7 +77,7 @@ export function ProgramBlock({ program: p, reverse }: Props) {
             )}
           </div>
         </div>
-        <div className={cn('relative order-first mr-4 mb-4 aspect-[4/3] min-w-0 overflow-hidden rounded-[24px] lg:mr-0', a.shadow, !reverse && 'lg:order-none', dark ? 'bg-purple-ring' : 'bg-media')}>
+        <div {...aos(1, 'zoom-in')} className={cn('relative order-first mr-4 mb-4 aspect-[4/3] min-w-0 overflow-hidden rounded-[24px] lg:mr-0', a.shadow, !reverse && 'lg:order-none', dark ? 'bg-purple-ring' : 'bg-media')}>
           <Image src={p.imageDetail.src} alt={p.imageDetail.alt} fill sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
         </div>
       </div>

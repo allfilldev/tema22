@@ -2,6 +2,7 @@ import { Blob, Wave } from '@/components/Decor'
 import { SectionHeading } from '@/components/SectionHeading'
 import { journey } from '@/content/company'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna tahun berurutan (varian gelap supaya terbaca di kartu putih). */
 const yearColors = ['text-primary', 'text-orange-deep', 'text-green-deep', 'text-purple']
@@ -19,7 +20,7 @@ export function Journey() {
           {journey.map((j, i) => {
             const end = i === last
             return (
-              <li key={j.year} className={cn('rounded-[22px] p-[22px]', end ? 'on-dark bg-ink text-white' : 'bg-white')}>
+              <li key={j.year} {...aos(i)} className={cn('rounded-[22px] p-[22px]', end ? 'on-dark bg-ink text-white' : 'bg-white')}>
                 <p className={cn('font-display m-0 text-[26px] font-black', end ? 'text-yellow' : yearColors[i % yearColors.length])}>{j.year}</p>
                 <p className={cn('mt-2.5 mb-0 text-[15px] leading-[1.55]', end ? 'text-on-primary' : 'text-body')}>{j.text}</p>
               </li>

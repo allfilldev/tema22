@@ -5,6 +5,7 @@ import { branchTone } from '@/content/branchTone'
 import { getProgram } from '@/content/programs'
 import { cn } from '@/lib/cn'
 import { buildWaUrl, waMessages } from '@/lib/wa'
+import { aos } from '@/lib/aos'
 
 /** Tiga blok cabang dengan bingkai warna cabang. */
 export function BranchBlocks() {
@@ -15,6 +16,7 @@ export function BranchBlocks() {
           <article
             key={b.id}
             id={b.id}
+            {...aos()}
             aria-labelledby={`${b.id}-title`}
             className={cn('grid gap-8 rounded-block border-[3px] p-4 lg:grid-cols-[1fr_1.3fr]', branchTone[b.id].border)}
           >

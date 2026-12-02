@@ -6,6 +6,7 @@ import { WaForm } from '@/components/WaForm'
 import { kontakTopics } from '@/content/forms'
 import { site } from '@/content/site'
 import { buildWaUrl } from '@/lib/wa'
+import { aos } from '@/lib/aos'
 
 function ContactCard({ href, label, value, icon, tile, external }: { href: string; label: string; value: string; icon: ReactNode; tile: string; external?: boolean }) {
   return (
@@ -28,7 +29,7 @@ export function ContactSection() {
   return (
     <section className="bg-surface py-16 md:py-24">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <div>
+        <div {...aos(0)}>
           <Pill tone="yellow">KONTAK</Pill>
           <h2 className="h2-section mt-3">Ada yang mau ditanyakan?</h2>
           <p className="mt-3.5 mb-0 text-[17px] leading-[1.6] text-body">
@@ -44,7 +45,9 @@ export function ContactSection() {
             <ContactCard href={site.contact.instagramUrl} label="INSTAGRAM" value={site.contact.instagram} icon={<IconInstagram size={22} />} tile="bg-orange" external />
           </div>
         </div>
-        <WaForm variant="kontak" topics={kontakTopics} />
+        <div {...aos(1)}>
+          <WaForm variant="kontak" topics={kontakTopics} />
+        </div>
       </div>
     </section>
   )

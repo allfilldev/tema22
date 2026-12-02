@@ -3,6 +3,7 @@ import { accentAt, type Tone } from '@/components/Pill'
 import { SectionHeading } from '@/components/SectionHeading'
 import { facilities } from '@/content/gallery'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna label foto berurutan. */
 const captionSeq: Tone[] = ['yellow', 'orange', 'green', 'white', 'purple']
@@ -22,7 +23,7 @@ export function Facilities() {
           {facilities.map((f, i) => {
             const big = i === 0
             return (
-              <figure key={f.src} className={cn('relative m-0 overflow-hidden rounded-block bg-media', big && 'col-span-2 row-span-2')}>
+              <figure key={f.src} {...aos(i, 'zoom-in')} className={cn('relative m-0 overflow-hidden rounded-block bg-media', big && 'col-span-2 row-span-2')}>
                 <Image
                   src={f.src}
                   alt={f.alt}

@@ -1,6 +1,7 @@
 import type { ProgramDetail } from '@/content/programDetail'
 import { Pill } from '@/components/Pill'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna garis atas tiap tahap berurutan. */
 const tops = ['border-primary', 'border-orange', 'border-green', 'border-purple', 'border-yellow']
@@ -17,6 +18,7 @@ export function Roadmap({ detail }: { detail: ProgramDetail }) {
           {r.steps.map((s, i) => (
             <li
               key={s.week}
+              {...aos(i)}
               className={cn('border-t-[5px] pt-[18px]', tops[i % tops.length])}
             >
               {i === 0 ? (

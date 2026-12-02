@@ -4,6 +4,7 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { branches } from '@/content/branches'
 import { branchTone } from '@/content/branchTone'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Kartu cabang 16:10 dengan garis atas warna cabang. */
 export function Branches() {
@@ -22,11 +23,12 @@ export function Branches() {
           }
         />
         <div className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {branches.map((b) => {
+          {branches.map((b, i) => {
             const t = branchTone[b.id]
             return (
               <Link
                 key={b.id}
+                {...aos(i)}
                 href={`/cabang#${b.id}`}
                 className={cn('group overflow-hidden rounded-[26px] border-t-8 bg-white text-ink no-underline hover:text-ink', t.border)}
               >

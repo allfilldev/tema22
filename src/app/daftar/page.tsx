@@ -6,6 +6,7 @@ import { branches } from '@/content/branches'
 import { daftarDefaults, daftarGuarantees, daftarSteps, kelasOptions, programInfo, waktuOptions } from '@/content/forms'
 import { programs } from '@/content/programs'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 export const metadata: Metadata = {
   title: 'Daftar Kelas Percobaan',
@@ -71,7 +72,7 @@ export default function DaftarPage() {
       <section aria-label="Jaminan kelas percobaan" className="bg-surface py-16">
         <ul className="wrap m-0 grid list-none gap-4 md:grid-cols-3">
           {daftarGuarantees.map((g, i) => (
-            <li key={g.label} className="rounded-[20px] bg-white p-6">
+            <li key={g.label} {...aos(i)} className="rounded-[20px] bg-white p-6">
               <Pill tone={guaranteeSeq[i % guaranteeSeq.length]} className="text-xs">
                 {g.label}
               </Pill>

@@ -3,6 +3,7 @@ import { Pill } from '@/components/Pill'
 import { history } from '@/content/company'
 import { historyImage } from '@/content/gallery'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna titik timeline berurutan; titik terakhir kuning. */
 const dots = ['bg-primary', 'bg-orange', 'bg-green', 'bg-purple']
@@ -13,7 +14,7 @@ export function History() {
   return (
     <section className="section-y">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-        <div>
+        <div {...aos()}>
           <Pill tone="green">Sejarah</Pill>
           <h2 className="h2-section mt-3.5">Perjalanan Asah dari 2014</h2>
           <p className="mt-4 mb-0 text-[17px] leading-[1.7] text-body">
@@ -25,7 +26,7 @@ export function History() {
         </div>
         <ol className="m-0 list-none border-l-2 border-line p-0">
           {history.map((h, i) => (
-            <li key={h.year} className={cn('relative pl-9', i !== last && 'pb-9')}>
+            <li key={h.year} {...aos(i)} className={cn('relative pl-9', i !== last && 'pb-9')}>
               <span
                 aria-hidden="true"
                 className={cn('absolute top-1 -left-[11px] h-5 w-5 rounded-full', i === last ? 'bg-yellow' : dots[i % dots.length])}

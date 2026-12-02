@@ -2,13 +2,14 @@ import { IconCheck, IconWhatsApp } from '@/components/icons'
 import { Pill } from '@/components/Pill'
 import { careerRequirements } from '@/content/tutors'
 import { buildWaUrl, waMessages } from '@/lib/wa'
+import { aos } from '@/lib/aos'
 
 /** Ajakan melamar sebagai tutor. Anchor #karier dipakai footer dan Tentang. */
 export function Career() {
   return (
     <section id="karier" className="py-16 md:py-24">
       <div className="wrap">
-        <div className="on-dark flex flex-wrap items-center justify-between gap-10 rounded-block bg-purple p-8 text-white md:p-14">
+        <div {...aos(0, 'zoom-in')} className="on-dark flex flex-wrap items-center justify-between gap-10 rounded-block bg-purple p-8 text-white md:p-14">
           <div className="min-w-0 flex-[1_1_420px]">
             <Pill tone="yellow">KARIER</Pill>
             <h2 className="h2-section mt-3">Mau mengajar di Asah?</h2>

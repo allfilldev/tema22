@@ -2,6 +2,7 @@ import type { ProgramDetail } from '@/content/programDetail'
 import { Pill } from '@/components/Pill'
 import { cn } from '@/lib/cn'
 import { toneBg } from './tones'
+import { aos } from '@/lib/aos'
 
 /** Warna kepala baris sesi berurutan. */
 const sessionBg = ['bg-primary', 'bg-purple']
@@ -26,7 +27,7 @@ export function Schedule({ detail }: { detail: ProgramDetail }) {
             ))}
           </ul>
         </div>
-        <div className="mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Jadwal mingguan, geser ke samping di layar kecil">
+        <div {...aos()} className="mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Jadwal mingguan, geser ke samping di layar kecil">
           <table className="w-full min-w-[960px] border-separate border-spacing-2 text-sm">
             <thead>
               <tr>

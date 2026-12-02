@@ -1,5 +1,6 @@
 import { Pill } from '@/components/Pill'
 import { tutorSelection } from '@/content/tutors'
+import { aos } from '@/lib/aos'
 
 /** Warna nomor tahap berurutan. */
 const numColors = ['text-primary', 'text-orange-deep', 'text-green-deep']
@@ -13,7 +14,7 @@ export function Selection() {
         <h2 className="h2-section mt-3 max-w-[700px]">Tiga tahap sebelum masuk kelas</h2>
         <ol className="mt-12 mb-0 grid list-none gap-4 p-0 md:grid-cols-3">
           {tutorSelection.map((s, i) => (
-            <li key={s.title} className="rounded-[22px] bg-white p-7">
+            <li key={s.title} {...aos(i)} className="rounded-[22px] bg-white p-7">
               <p aria-hidden="true" className={`font-display m-0 text-[32px] font-black ${numColors[i % numColors.length]}`}>
                 {String(i + 1).padStart(2, '0')}
               </p>

@@ -2,6 +2,7 @@ import type { ProgramDetail } from '@/content/programDetail'
 import { Pill } from '@/components/Pill'
 import { cn } from '@/lib/cn'
 import { toneBg } from './tones'
+import { aos } from '@/lib/aos'
 
 /** Porsi materi per subtes dalam bar horizontal. */
 export function Portion({ detail }: { detail: ProgramDetail }) {
@@ -10,12 +11,12 @@ export function Portion({ detail }: { detail: ProgramDetail }) {
   return (
     <section className="bg-surface py-16 md:py-24">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
-        <div>
+        <div {...aos(0)}>
           <Pill tone="orange">PORSI MATERI</Pill>
           <h2 className="h2-section mt-3">{p.title}</h2>
           <p className="mt-4 mb-0 text-[17px] leading-[1.6] text-body">{p.text}</p>
         </div>
-        <ul className="m-0 flex list-none flex-col gap-4 rounded-[24px] bg-white p-6 md:p-7">
+        <ul {...aos(1)} className="m-0 flex list-none flex-col gap-4 rounded-[24px] bg-white p-6 md:p-7">
           {p.items.map((item) => (
             <li key={item.label} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[220px_1fr_56px]">
               <span className="text-[15px] font-semibold">{item.label}</span>

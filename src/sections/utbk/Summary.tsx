@@ -6,6 +6,7 @@ import type { ProgramDetail } from '@/content/programDetail'
 import { daftarHref } from '@/content/programs'
 import { formatRupiahShort } from '@/lib/format'
 import { buildWaUrl } from '@/lib/wa'
+import { aos } from '@/lib/aos'
 
 /** Ringkasan program (chip + foto) dan kartu harga di samping. */
 export function Summary({ detail }: { detail: ProgramDetail }) {
@@ -13,7 +14,7 @@ export function Summary({ detail }: { detail: ProgramDetail }) {
   return (
     <section className="pt-14 pb-6 md:pt-[72px]">
       <div className="wrap grid items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
-        <div className="min-w-0">
+        <div className="min-w-0" {...aos(0)}>
           <Pill tone="yellow">{s.eyebrow}</Pill>
           <h2 className="h2-section mt-3.5 md:text-[40px]">{s.title}</h2>
           <ul className="mt-7 mb-0 flex list-none flex-wrap gap-2 p-0">
@@ -27,7 +28,7 @@ export function Summary({ detail }: { detail: ProgramDetail }) {
             <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
           </div>
         </div>
-        <aside aria-label="Biaya program" className="rounded-[24px] border border-line bg-white p-7 shadow-[0_20px_50px_rgba(11,18,32,.07)]">
+        <aside aria-label="Biaya program" {...aos(1)} className="rounded-[24px] border border-line bg-white p-7 shadow-[0_20px_50px_rgba(11,18,32,.07)]">
           <p className="caps m-0 text-xs text-muted">BIAYA PER BULAN</p>
           <dl className="mt-3.5 mb-0 flex flex-col gap-2.5">
             <div className="flex items-baseline justify-between rounded-input border-2 border-primary px-4 py-3.5">

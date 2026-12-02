@@ -3,6 +3,7 @@ import { accentAt, type Tone } from '@/components/Pill'
 import { SectionHeading } from '@/components/SectionHeading'
 import { news } from '@/content/news'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna label kategori berurutan. */
 const categorySeq: Tone[] = ['yellow', 'green', 'orange']
@@ -15,7 +16,7 @@ export function News() {
         <SectionHeading eyebrow="Kabar Asah" tone="purple" size="lg" title="Kegiatan terbaru" />
         <div className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {news.map((n, i) => (
-            <article key={n.title} className="overflow-hidden rounded-[26px] bg-white">
+            <article key={n.title} {...aos(i)} className="overflow-hidden rounded-[26px] bg-white">
               <div className="relative aspect-[16/10] bg-media">
                 <Image src={n.image.src} alt={n.image.alt} fill sizes="(min-width: 1024px) 370px, (min-width: 768px) 45vw, 100vw" className="object-cover" />
               </div>

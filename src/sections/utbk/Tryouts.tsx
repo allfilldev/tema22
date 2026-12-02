@@ -1,6 +1,7 @@
 import type { ProgramDetail } from '@/content/programDetail'
 import { accentAt, Pill, type Tone } from '@/components/Pill'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna kotak tanggal berurutan. */
 const dateSeq: Tone[] = ['yellow', 'orange', 'green', 'white']
@@ -20,7 +21,7 @@ export function Tryouts({ detail }: { detail: ProgramDetail }) {
         </div>
         <ul className="mt-10 mb-0 grid list-none gap-3.5 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {t.items.map((item, i) => (
-            <li key={item.title} className="flex items-center gap-[18px] rounded-[18px] bg-white/14 p-[22px]">
+            <li key={item.title} {...aos(i)} className="flex items-center gap-[18px] rounded-[18px] bg-white/14 p-[22px]">
               <span
                 className={cn('flex h-16 w-16 flex-none flex-col items-center justify-center rounded-input', accentAt(i, dateSeq))}
               >

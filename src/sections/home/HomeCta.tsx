@@ -1,11 +1,12 @@
 import { Button } from '@/components/Button'
 import { Blob, Star } from '@/components/Decor'
+import { aos } from '@/lib/aos'
 
 export function HomeCta() {
   return (
     <section className="section-y">
       <div className="wrap">
-        <div className="relative flex flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[36px] bg-orange px-7 py-12 md:px-14 md:py-16">
+        <div {...aos(0, 'zoom-in')} className="relative flex flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[36px] bg-orange px-7 py-12 md:px-14 md:py-16">
           <Blob className="-top-[60px] -right-[60px] h-[200px] w-[200px] bg-yellow" />
           <Star size={64} className="bottom-[18px] left-[46%] hidden text-white md:block" />
           <div className="relative max-w-[620px]">

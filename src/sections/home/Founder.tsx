@@ -4,13 +4,14 @@ import { Star } from '@/components/Decor'
 import { IconArrowRight } from '@/components/icons'
 import { Pill } from '@/components/Pill'
 import { founderNote as f } from '@/content/company'
+import { aos } from '@/lib/aos'
 
 /** Sambutan pendiri: foto dengan bayangan biru pejal, kutipan di kotak kuning. */
 export function Founder() {
   return (
     <section className="pt-20 pb-16 md:pt-28 md:pb-[104px]">
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-[72px]">
-        <div className="relative mx-auto w-full max-w-[480px] pr-[18px] pb-[18px] lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-[480px] pr-[18px] pb-[18px] lg:max-w-none" {...aos(0, 'fade-right')}>
           <div aria-hidden="true" className="absolute inset-[18px_0_0_18px] rounded-[32px] bg-primary" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-media">
             <Image src={f.image.src} alt={f.image.alt} fill sizes="(min-width: 1024px) 500px, (min-width: 640px) 460px, 100vw" className="object-cover object-[center_18%]" />
@@ -21,7 +22,7 @@ export function Founder() {
           </div>
           <Star size={56} className="-top-5 -right-2 text-yellow" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0" {...aos(1, 'fade-left')}>
           <Pill tone="orange">{f.eyebrow}</Pill>
           <h2 className="h2-section mt-4 md:text-[46px]">{f.title}</h2>
           {f.paragraphs.map((p, i) => (

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { SectionHeading } from '@/components/SectionHeading'
 import { team } from '@/content/team'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna bayangan pejal di belakang foto. */
 const backings = ['bg-yellow', 'bg-green', 'bg-orange']
@@ -25,7 +26,7 @@ export function Leadership() {
         />
         <div className="mt-11 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {team.slice(0, 3).map((m, i) => (
-            <div key={m.name}>
+            <div key={m.name} {...aos(i)}>
               <div className="relative pr-3.5 pb-3.5">
                 <div aria-hidden="true" className={cn('absolute inset-[14px_0_0_14px] rounded-block', backings[i % backings.length])} />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-block bg-media">

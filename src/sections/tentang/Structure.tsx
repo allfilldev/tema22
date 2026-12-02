@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { SectionHeading } from '@/components/SectionHeading'
 import { team } from '@/content/team'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna bingkai foto berurutan. */
 const rings = ['border-yellow', 'border-orange', 'border-green', 'border-primary', 'border-purple']
@@ -15,7 +16,7 @@ export function Structure() {
         <SectionHeading eyebrow="Struktur lembaga" tone="orange" title="Tim pimpinan Asah" center />
         <div className="mt-[52px] grid grid-cols-2 justify-center gap-x-5 gap-y-10 sm:grid-cols-3 lg:flex lg:flex-wrap">
           {team.map((m, i) => (
-            <div key={m.name} className="text-center lg:w-[204px]">
+            <div key={m.name} {...aos(i)} className="text-center lg:w-[204px]">
               <div className={cn('relative mx-auto aspect-square max-w-[220px] overflow-hidden rounded-full border-[6px] bg-[#E1E6EE]', rings[i % rings.length])}>
                 <Image src={m.image.src} alt={m.image.alt} fill sizes="(min-width: 1024px) 204px, (min-width: 640px) 30vw, 45vw" className="object-cover object-[center_18%]" />
               </div>

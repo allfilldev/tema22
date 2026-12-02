@@ -5,6 +5,7 @@ import { SectionHeading } from '@/components/SectionHeading'
 import { programHref, programs } from '@/content/programs'
 import type { ProgramSlug } from '@/content/types'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 /** Warna kartu dan label per program. `soft` = warna teks ringkasan. */
 const cardStyle: Record<ProgramSlug, { card: string; label: Tone; soft: string; dark: boolean }> = {
@@ -31,10 +32,10 @@ export function Programs() {
           }
         />
         <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {programs.map((p) => {
+          {programs.map((p, i) => {
             const st = cardStyle[p.slug]
             return (
-              <article key={p.slug} className={cn('flex flex-col rounded-block p-3', st.card, st.dark && 'on-dark')}>
+              <article key={p.slug} {...aos(i)} className={cn('flex flex-col rounded-block p-3', st.card, st.dark && 'on-dark')}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-media">
                   <Image src={p.image.src} alt={p.image.alt} fill sizes="(min-width: 1024px) 260px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
                 </div>

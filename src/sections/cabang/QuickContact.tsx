@@ -3,6 +3,7 @@ import { branchTone } from '@/content/branchTone'
 import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
 import { buildWaUrl } from '@/lib/wa'
+import { aos } from '@/lib/aos'
 
 /** Chip jam, WA, email, lalu peta Google Maps (lazy) dan penanda cabang. */
 export function QuickContact() {
@@ -25,7 +26,7 @@ export function QuickContact() {
             {site.contact.email}
           </a>
         </div>
-        <div className="relative mt-6 h-80 overflow-hidden rounded-[24px] border border-line bg-media lg:h-[432px]">
+        <div {...aos()} className="relative mt-6 h-80 overflow-hidden rounded-[24px] border border-line bg-media lg:h-[432px]">
           <iframe
             src={site.contact.mapsEmbed}
             title="Peta lokasi kantor pusat Asah di Banyumanik, Semarang"

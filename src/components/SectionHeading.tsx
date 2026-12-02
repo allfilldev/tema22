@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { Pill, type Tone } from './Pill'
+import { aos } from '@/lib/aos'
 
 type Props = {
   eyebrow: string
@@ -24,9 +25,14 @@ export function SectionHeading({ eyebrow, title, tone = 'yellow', aside, center,
       <H className={cn('h2-section mt-4', size === 'lg' && 'md:text-[46px]')}>{title}</H>
     </div>
   )
-  if (!aside) return <div className={className}>{heading}</div>
+  if (!aside)
+    return (
+      <div className={className} {...aos()}>
+        {heading}
+      </div>
+    )
   return (
-    <div className={cn('flex flex-wrap items-end justify-between gap-6', className)}>
+    <div className={cn('flex flex-wrap items-end justify-between gap-6', className)} {...aos()}>
       {heading}
       {aside}
     </div>

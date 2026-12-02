@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
+import { AosInit } from '@/components/AosInit'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { ShowcaseCTA } from '@/components/ShowcaseCTA'
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <ShowcaseCTA />
+        <AosInit />
       </body>
     </html>
   )

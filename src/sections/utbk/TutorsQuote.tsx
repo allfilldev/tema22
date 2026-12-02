@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ProgramDetail } from '@/content/programDetail'
 import { getTutors } from '@/content/tutors'
+import { aos } from '@/lib/aos'
 
 /** Tutor yang mengajar program ini dan satu kutipan siswa. */
 export function TutorsQuote({ detail }: { detail: ProgramDetail }) {
@@ -9,7 +10,7 @@ export function TutorsQuote({ detail }: { detail: ProgramDetail }) {
   return (
     <section className="py-16 md:py-24">
       <div className="wrap grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <div className="min-w-0">
+        <div className="min-w-0" {...aos(0)}>
           <h2 className="pill-label bg-yellow font-sans text-ink">TUTOR PROGRAM INI</h2>
           <ul className="mt-6 mb-0 flex list-none flex-col gap-2.5 p-0">
             {list.map((t) => (
@@ -26,7 +27,7 @@ export function TutorsQuote({ detail }: { detail: ProgramDetail }) {
             Lihat semua tutor
           </Link>
         </div>
-        <figure className="m-0 flex flex-col gap-6 rounded-[24px] bg-yellow p-7 md:p-9">
+        <figure {...aos(1)} className="m-0 flex flex-col gap-6 rounded-[24px] bg-yellow p-7 md:p-9">
           <figcaption className="caps order-first text-xs text-ink">{detail.quote.meta}</figcaption>
           <blockquote className="m-0 text-xl leading-[1.5] font-semibold tracking-[-0.01em] md:text-2xl">{detail.quote.text}</blockquote>
         </figure>

@@ -3,6 +3,7 @@ import { accentAt } from '@/components/Pill'
 import { SectionHeading } from '@/components/SectionHeading'
 import { commitments, type CommitmentIcon } from '@/content/company'
 import { cn } from '@/lib/cn'
+import { aos } from '@/lib/aos'
 
 const icons: Record<CommitmentIcon, typeof IconUsers> = { users: IconUsers, cap: IconCap, chart: IconChart, chat: IconChat }
 /** Garis bawah kartu mengikuti warna ikon. */
@@ -17,7 +18,7 @@ export function Commitments() {
           {commitments.map((c, i) => {
             const Icon = icons[c.icon]
             return (
-              <div key={c.title} className={cn('rounded-[26px] border-b-[6px] bg-white p-[30px]', borders[i % borders.length])}>
+              <div key={c.title} {...aos(i)} className={cn('rounded-[26px] border-b-[6px] bg-white p-[30px]', borders[i % borders.length])}>
                 <span className={cn('flex h-14 w-14 items-center justify-center rounded-[18px]', accentAt(i))}>
                   <Icon size={26} strokeWidth={2.2} />
                 </span>

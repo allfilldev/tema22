@@ -4,6 +4,7 @@ import { onlinePriceFrom, plans, pricingRows } from '@/content/pricing'
 import { daftarHref } from '@/content/programs'
 import { cn } from '@/lib/cn'
 import { formatRupiahShort } from '@/lib/format'
+import { aos } from '@/lib/aos'
 
 /** Tabel perbandingan paket. Di HP tabel bisa digeser ke samping. */
 export function PricingTable() {
@@ -15,7 +16,7 @@ export function PricingTable() {
         <h2 className="h2-section mt-3 md:text-[46px]">Bandingkan paket</h2>
         <p className="mt-3 mb-0 text-[17px] text-body">Harga per bulan, sudah termasuk modul dan tryout.</p>
 
-        <div className="mt-10 overflow-x-auto rounded-[24px] border border-line bg-white" tabIndex={0} role="region" aria-label="Tabel biaya, geser ke samping di layar kecil">
+        <div {...aos()} className="mt-10 overflow-x-auto rounded-[24px] border border-line bg-white" tabIndex={0} role="region" aria-label="Tabel biaya, geser ke samping di layar kecil">
           <table className="w-full min-w-[780px] border-collapse text-[15px]">
             <caption className="sr-only">Perbandingan paket Reguler, Intensif UTBK, dan Privat untuk kelas tatap muka</caption>
             <thead>
